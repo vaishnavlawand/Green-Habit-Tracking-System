@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-page">
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ session.username }}! 🌱</h1>
+            <p>Continue your journey towards a greener lifestyle</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-content">
+                    <h3>{{ user_stats.points if user_stats else 0 }}</h3>
+                    <p>Total Points</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3>{{ total_completed }}</h3>
+                    <p>Habits Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-content">
+                    <h3>{{ user_stats.current_streak if user_stats else 0 }}</h3>
+                    <p>Current Streak</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <h3>{{ badges|length }}</h3>
+                    <p>Badges Earned</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="chart-container">
+                <h3>📈 Progress Overview</h3>
+                <canvas id="progressChart"></canvas>
+            </div>
+
+            <div class="quick-actions">
+                <h3>⚡ Quick Actions</h3>
+                <a href="{{ url_for('habits') }}" class="action-btn">
+                    <span>📋</span>
+                    <div>
+                        <strong>Track Habits</strong>
+                        <small>Complete today's habits</small>
+                    </div>
+                </a>
+                <a href="{{ url_for('leaderboard') }}" class="action-btn">
+                    <span>🏆</span>
+                    <div>
+                        <strong>View Leaderboard</strong>
+                        <small>See your ranking</small>
+                    </div>
+                </a>
+                <a href="{{ url_for('profile') }}" class="action-btn">
+                    <span>👤</span>
+                    <div>
+                        <strong>Profile</strong>
+                        <small>Manage your account</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        {% if recent_activity %}
+        <div class="activity-section">
+            <h3>📝 Recent Activity</h3>
+            <div class="activity-list">
+                {% for activity in recent_activity %}
+                <div class="activity-item">
+                    <span class="activity-icon">✅</span>
+                    <div class="activity-content">
+                        <strong>{{ activity.name }}</strong>
+                        <div class="activity-meta">
+                            <span>{{ activity.completion_date }}</span>
+                            <span class="points">+{{ activity.points_earned }} pts</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if badges %}
+        <div class="badges-section">
+            <h3>🏆 Your Badges</h3>
+            <div class="badges-grid">
+                {% for badge in badges %}
+                <div class="badge-item">
+                    <span class="badge-icon">{{ badge.icon }}</span>
+                    <span class="badge-name">{{ badge.name }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+// Progress chart
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('progressChart');
+    if (ctx) {
+        const progressChart = new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Habits Completed',
+                    data: [3, 5, 2, 8, 6, 4, 7], // This would be dynamic in production
+                    borderColor: '#32CD32',
+                    backgroundColor: 'rgba(50, 205, 50, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

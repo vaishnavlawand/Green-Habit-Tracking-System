@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>📋 Habit Management</h1>
+            <p>Manage system habits and user submissions</p>
+        </div>
+
+        <div class="admin-actions-bar">
+            <button class="btn btn--primary" onclick="openAddHabitModal()">+ Add New Habit</button>
+            <div class="filter-controls">
+                <select id="categoryFilter" onchange="filterHabits()">
+                    <option value="">All Categories</option>
+                    <option value="Energy Conservation">Energy Conservation</option>
+                    <option value="Waste Reduction">Waste Reduction</option>
+                    <option value="Sustainable Transportation">Sustainable Transportation</option>
+                    <option value="Water Conservation">Water Conservation</option>
+                    <option value="Green Living">Green Living</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="admin-table-container">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Habit Name</th>
+                            <th>Category</th>
+                            <th>Points</th>
+                            <th>Completions</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="habitsTableBody">
+                        {% for habit in habits %}
+                        <tr data-category="{{ habit.category }}">
+                            <td>{{ habit.id }}</td>
+                            <td>
+                                <strong>{{ habit.name }}</strong>
+                                <br><small class="text-muted">{{ habit.description[:50] }}...</small>
+                            </td>
+                            <td><span class="badge badge--category">{{ habit.category }}</span></td>
+                            <td><span class="badge badge--points">{{ habit.points }} pts</span></td>
+                            <td>{{ habit.completions }}</td>
+                            <td>
+                                {% if habit.is_active %}
+                                    <span class="badge badge--success">Active</span>
+                                {% else %}
+                                    <span class="badge badge--inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ habit.created_date[:10] if habit.created_date else 'System' }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn btn--sm btn--outline" onclick="editHabit({{ habit.id }}, '{{ habit.name }}', '{{ habit.description }}', {{ habit.points }}, '{{ habit.category }}')">Edit</button>
+                                    <form method="POST" action="{{ url_for('admin_delete_habit', habit_id=habit.id) }}" style="display: inline;" onsubmit="return confirm('Deactivate this habit?')">
+                                        <button type="submit" class="btn btn--sm btn--warning">Deactivate</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Habit Modal -->
+<div id="addHabitModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAddHabitModal()">&times;</span>
+        <h2>Add New Habit</h2>
+        <form method="POST" action="{{ url_for('admin_add_habit') }}" class="modal-form">
+            <div class="form-group">
+                <label for="habitName">Habit Name</label>
+                <input type="text" id="habitName" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="habitDescription">Description</label>
+                <textarea id="habitDescription" name="description" required rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="habitPoints">Points (1-50)</label>
+                <input type="number" id="habitPoints" name="points" min="1" max="50" required>
+            </div>
+            <div class="form-group">
+                <label for="habitCategory">Category</label>
+                <select id="habitCategory" name="category" required>
+                    <option value="Energy Conservation">Energy Conservation</option>
+                    <option value="Waste Reduction">Waste Reduction</option>
+                    <option value="Sustainable Transportation">Sustainable Transportation</option>
+                    <option value="Water Conservation">Water Conservation</option>
+                    <option value="Green Living">Green Living</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn--primary">Add Habit</button>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Habit Modal -->
+<div id="editHabitModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditHabitModal()">&times;</span>
+        <h2>Edit Habit</h2>
+        <form method="POST" id="editHabitForm" class="modal-form">
+            <div class="form-group">
+                <label for="editHabitName">Habit Name</label>
+                <input type="text" id="editHabitName" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="editHabitDescription">Description</label>
+                <textarea id="editHabitDescription" name="description" required rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="editHabitPoints">Points (1-50)</label>
+                <input type="number" id="editHabitPoints" name="points" min="1" max="50" required>
+            </div>
+            <div class="form-group">
+                <label for="editHabitCategory">Category</label>
+                <select id="editHabitCategory" name="category" required>
+                    <option value="Energy Conservation">Energy Conservation</option>
+                    <option value="Waste Reduction">Waste Reduction</option>
+                    <option value="Sustainable Transportation">Sustainable Transportation</option>
+                    <option value="Water Conservation">Water Conservation</option>
+                    <option value="Green Living">Green Living</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn--primary">Update Habit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openAddHabitModal() {
+    document.getElementById('addHabitModal').style.display = 'block';
+}
+
+function closeAddHabitModal() {
+    document.getElementById('addHabitModal').style.display = 'none';
+}
+
+function closeEditHabitModal() {
+    document.getElementById('editHabitModal').style.display = 'none';
+}
+
+function editHabit(id, name, description, points, category) {
+    document.getElementById('editHabitName').value = name;
+    document.getElementById('editHabitDescription').value = description;
+    document.getElementById('editHabitPoints').value = points;
+    document.getElementById('editHabitCategory').value = category;
+    document.getElementById('editHabitForm').action = '/admin/edit_habit/' + id;
+    document.getElementById('editHabitModal').style.display = 'block';
+}
+
+function filterHabits() {
+    const filterValue = document.getElementById('categoryFilter').value;
+    const rows = document.querySelectorAll('#habitsTableBody tr');
+
+    rows.forEach(row => {
+        const category = row.getAttribute('data-category');
+        if (filterValue === '' || category === filterValue) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+    const addModal = document.getElementById('addHabitModal');
+    const editModal = document.getElementById('editHabitModal');
+    if (event.target == addModal) {
+        addModal.style.display = 'none';
+    }
+    if (event.target == editModal) {
+        editModal.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

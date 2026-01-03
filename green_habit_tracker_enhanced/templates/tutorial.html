@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="tutorial-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>📚 How to Use EcoTracker</h1>
+            <p>Your complete guide to becoming an eco-warrior</p>
+        </div>
+
+        <div class="tutorial-content">
+            <div class="tutorial-section">
+                <h2>🚀 Getting Started</h2>
+                <div class="tutorial-steps">
+                    <div class="tutorial-step">
+                        <div class="step-icon">1️⃣</div>
+                        <div class="step-content">
+                            <h3>Create Your Account</h3>
+                            <p>Sign up with your email and username. Choose a username that motivates you!</p>
+                            <div class="step-tips">
+                                <strong>💡 Pro Tip:</strong> Use a username that reflects your environmental goals
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-step">
+                        <div class="step-icon">2️⃣</div>
+                        <div class="step-content">
+                            <h3>Explore Available Habits</h3>
+                            <p>Browse our collection of green habits across five categories: Energy, Waste, Transportation, Water, and Green Living.</p>
+                            <div class="step-tips">
+                                <strong>💡 Pro Tip:</strong> Start with 2-3 easy habits you can do consistently
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-step">
+                        <div class="step-icon">3️⃣</div>
+                        <div class="step-content">
+                            <h3>Start Tracking Daily</h3>
+                            <p>Mark habits as complete each day. Habits refresh every 24 hours, so you can build consistent routines.</p>
+                            <div class="step-tips">
+                                <strong>💡 Pro Tip:</strong> Set a daily reminder to check EcoTracker at the same time each day
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>⭐ Point System Explained</h2>
+                <div class="points-breakdown">
+                    <div class="points-category">
+                        <div class="category-header">
+                            <span class="category-icon">⚡</span>
+                            <h3>Energy Conservation</h3>
+                            <span class="points-range">8-20 points</span>
+                        </div>
+                        <ul>
+                            <li>Turn off lights when leaving room (10 pts)</li>
+                            <li>Unplug electronics when not in use (8 pts)</li>
+                            <li>Use natural light during day (15 pts)</li>
+                        </ul>
+                    </div>
+
+                    <div class="points-category">
+                        <div class="category-header">
+                            <span class="category-icon">♻️</span>
+                            <h3>Waste Reduction</h3>
+                            <span class="points-range">10-25 points</span>
+                        </div>
+                        <ul>
+                            <li>Use reusable water bottle (15 pts)</li>
+                            <li>Use cloth bags for shopping (18 pts)</li>
+                            <li>Recycle paper and cardboard (10 pts)</li>
+                        </ul>
+                    </div>
+
+                    <div class="points-category">
+                        <div class="category-header">
+                            <span class="category-icon">🚲</span>
+                            <h3>Sustainable Transportation</h3>
+                            <span class="points-range">20-30 points</span>
+                        </div>
+                        <ul>
+                            <li>Walk or bike instead of driving (25 pts)</li>
+                            <li>Use public transportation (20 pts)</li>
+                            <li>Carpool or rideshare (22 pts)</li>
+                        </ul>
+                    </div>
+
+                    <div class="points-category">
+                        <div class="category-header">
+                            <span class="category-icon">💧</span>
+                            <h3>Water Conservation</h3>
+                            <span class="points-range">10-15 points</span>
+                        </div>
+                        <ul>
+                            <li>Take shorter showers (12 pts)</li>
+                            <li>Fix leaky faucets (15 pts)</li>
+                            <li>Use dishwasher efficiently (10 pts)</li>
+                        </ul>
+                    </div>
+
+                    <div class="points-category">
+                        <div class="category-header">
+                            <span class="category-icon">🌿</span>
+                            <h3>Green Living</h3>
+                            <span class="points-range">15-25 points</span>
+                        </div>
+                        <ul>
+                            <li>Eat a plant-based meal (20 pts)</li>
+                            <li>Buy local/organic products (18 pts)</li>
+                            <li>Use eco-friendly cleaning products (15 pts)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>🏆 Badge System</h2>
+                <div class="badges-explanation">
+                    <div class="badge-tier">
+                        <div class="badge-display">
+                            <span class="badge-icon">🌱</span>
+                            <div class="badge-info">
+                                <strong>Beginner</strong>
+                                <span class="badge-threshold">0+ points</span>
+                            </div>
+                        </div>
+                        <p>Welcome to your eco journey! Every expert was once a beginner.</p>
+                    </div>
+
+                    <div class="badge-tier">
+                        <div class="badge-display">
+                            <span class="badge-icon">⚔️</span>
+                            <div class="badge-info">
+                                <strong>Eco Warrior</strong>
+                                <span class="badge-threshold">100+ points</span>
+                            </div>
+                        </div>
+                        <p>You're committed to green living! Your habits are making a difference.</p>
+                    </div>
+
+                    <div class="badge-tier">
+                        <div class="badge-display">
+                            <span class="badge-icon">🏆</span>
+                            <div class="badge-info">
+                                <strong>Green Champion</strong>
+                                <span class="badge-threshold">500+ points</span>
+                            </div>
+                        </div>
+                        <p>Leading by example! You inspire others with your dedication.</p>
+                    </div>
+
+                    <div class="badge-tier">
+                        <div class="badge-display">
+                            <span class="badge-icon">👑</span>
+                            <div class="badge-info">
+                                <strong>Environmental Leader</strong>
+                                <span class="badge-threshold">1000+ points</span>
+                            </div>
+                        </div>
+                        <p>Making a real difference! You're a true environmental leader.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>🎯 Tips for Success</h2>
+                <div class="success-tips">
+                    <div class="tip-grid">
+                        <div class="tip-card">
+                            <span class="tip-icon">📅</span>
+                            <h3>Start Small</h3>
+                            <p>Begin with 2-3 easy habits you can do consistently. Building momentum is more important than perfection.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span class="tip-icon">⏰</span>
+                            <h3>Set Reminders</h3>
+                            <p>Create daily reminders to check EcoTracker. Consistency is key to forming lasting habits.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span class="tip-icon">🎮</span>
+                            <h3>Gamify Your Progress</h3>
+                            <p>Check the leaderboard regularly, celebrate badge milestones, and compete with friends.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span class="tip-icon">🏠</span>
+                            <h3>Make It Personal</h3>
+                            <p>Add custom habits that fit your lifestyle. Personal relevance increases motivation.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span class="tip-icon">📊</span>
+                            <h3>Track Streaks</h3>
+                            <p>Focus on building streaks rather than just accumulating points. Streaks build lasting habits.</p>
+                        </div>
+
+                        <div class="tip-card">
+                            <span class="tip-icon">🤝</span>
+                            <h3>Share Your Journey</h3>
+                            <p>Share your achievements with family and friends. Social accountability boosts success.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h2>❓ Frequently Asked Questions</h2>
+                <div class="faq-section">
+                    <div class="faq-item">
+                        <h3>How often do habits refresh?</h3>
+                        <p>Habits refresh every 24 hours at midnight. You can complete each habit once per day to earn points.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I add my own habits?</h3>
+                        <p>Yes! Click "Add Your Own Habit" on the habits page to create custom habits that fit your lifestyle. Custom habits are limited to 25 points maximum.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How are leaderboard rankings calculated?</h3>
+                        <p>Rankings are based on total points earned from completed habits. The leaderboard updates in real-time as you complete habits.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>What happens if I miss a day?</h3>
+                        <p>Missing a day won't penalize you, but it may reset your streak counter. Focus on getting back on track the next day!</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I see my progress over time?</h3>
+                        <p>Yes! Your dashboard shows progress charts, recent activity, and achievement history so you can track your improvement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <div class="get-started-cta">
+                    <h2>🌟 Ready to Start Your Eco Journey?</h2>
+                    <p>You now have all the knowledge you need to become an eco-warrior! Remember, every small action contributes to a bigger positive impact on our planet.</p>
+                    <div class="cta-buttons">
+                        <a href="{{ url_for('habits') }}" class="btn btn--primary btn--large">Start Tracking Habits</a>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn--outline btn--large">View Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tutorial-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.tutorial-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 2rem;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.step-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.step-tips {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--accent-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.points-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.points-category {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.points-range {
+    margin-left: auto;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.badges-explanation {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.badge-tier {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.badge-display {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.badge-threshold {
+    background: var(--accent-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+}
+
+.tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.faq-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.faq-item {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.faq-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.get-started-cta {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 12px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.btn--large {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+</style>
+{% endblock %}

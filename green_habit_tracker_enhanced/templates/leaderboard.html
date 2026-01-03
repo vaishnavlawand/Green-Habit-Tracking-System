@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="leaderboard-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>🏆 Leaderboard</h1>
+            <p>See how you rank among fellow eco-warriors</p>
+        </div>
+
+        <div class="leaderboard-content">
+            <div class="leaderboard-main">
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <h3>🎯 Top Eco-Warriors</h3>
+                    </div>
+
+                    <div class="podium">
+                        {% if top_users|length >= 3 %}
+                        <div class="podium-item podium-second">
+                            <div class="podium-rank">2</div>
+                            <div class="podium-info">
+                                <strong>{{ top_users[1].username }}</strong>
+                                <span>{{ top_users[1].points }} pts</span>
+                            </div>
+                        </div>
+                        <div class="podium-item podium-first">
+                            <div class="podium-rank">👑</div>
+                            <div class="podium-info">
+                                <strong>{{ top_users[0].username }}</strong>
+                                <span>{{ top_users[0].points }} pts</span>
+                            </div>
+                        </div>
+                        <div class="podium-item podium-third">
+                            <div class="podium-rank">3</div>
+                            <div class="podium-info">
+                                <strong>{{ top_users[2].username }}</strong>
+                                <span>{{ top_users[2].points }} pts</span>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Username</th>
+                                <th>Points</th>
+                                <th>Badge</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in top_users %}
+                            <tr {% if user.username == session.username %}class="current-user"{% endif %}>
+                                <td>
+                                    {% if loop.index == 1 %}
+                                        <span class="rank-icon">🥇</span>
+                                    {% elif loop.index == 2 %}
+                                        <span class="rank-icon">🥈</span>
+                                    {% elif loop.index == 3 %}
+                                        <span class="rank-icon">🥉</span>
+                                    {% else %}
+                                        <span class="rank-number">{{ loop.index }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if user.username == session.username %}
+                                        <strong>{{ user.username }} (You) 🎯</strong>
+                                    {% else %}
+                                        {{ user.username }}
+                                    {% endif %}
+                                </td>
+                                <td><span class="points-display">{{ user.points }}</span></td>
+                                <td>
+                                    {% if user.points >= 1000 %}
+                                        <span class="badge-display leader">👑 Environmental Leader</span>
+                                    {% elif user.points >= 500 %}
+                                        <span class="badge-display champion">🏆 Green Champion</span>
+                                    {% elif user.points >= 100 %}
+                                        <span class="badge-display warrior">⚔️ Eco Warrior</span>
+                                    {% else %}
+                                        <span class="badge-display beginner">🌱 Beginner</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="leaderboard-sidebar">
+                <div class="rank-info">
+                    <div class="rank-card">
+                        <h3>Your Current Rank</h3>
+                        <div class="rank-display">
+                            <div class="rank-number-large">{{ user_rank if user_rank else 'N/A' }}</div>
+                            {% if user_rank and user_rank <= 10 %}
+                                <span class="rank-status top">Top 10!</span>
+                            {% elif user_rank and user_rank <= 50 %}
+                                <span class="rank-status good">Top 50!</span>
+                            {% else %}
+                                <span class="rank-status">Keep going!</span>
+                            {% endif %}
+                        </div>
+                        <p>Keep completing habits to climb higher!</p>
+                    </div>
+                </div>
+
+                <div class="motivation-section">
+                    <h4>🚀 Motivation</h4>
+                    <div class="motivation-quotes">
+                        <div class="quote">
+                            <p>"Small habits, big changes!"</p>
+                        </div>
+                        <div class="quote">
+                            <p>"Every green action counts!"</p>
+                        </div>
+                        <div class="quote">
+                            <p>"Be the change you want to see!"</p>
+                        </div>
+                    </div>
+
+                    <div class="next-steps">
+                        <h4>📈 Level Up</h4>
+                        <ul>
+                            <li>Complete daily habits consistently</li>
+                            <li>Try habits from all categories</li>
+                            <li>Build longer streaks</li>
+                            <li>Add custom habits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="leaderboard-stats">
+                    <h4>📊 Community Stats</h4>
+                    <div class="stat-item">
+                        <strong>{{ top_users|length }}</strong>
+                        <span>Active Members</span>
+                    </div>
+                    {% if top_users %}
+                    <div class="stat-item">
+                        <strong>{{ top_users[0].points if top_users else 0 }}</strong>
+                        <span>Highest Score</span>
+                    </div>
+                    {% endif %}
+                    <div class="stat-item">
+                        <strong>{{ (top_users|map(attribute='points')|sum / top_users|length)|round|int if top_users else 0 }}</strong>
+                        <span>Average Points</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.podium {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    margin: 2rem 0;
+    gap: 1rem;
+}
+
+.podium-item {
+    text-align: center;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    min-width: 120px;
+}
+
+.podium-first {
+    order: 2;
+    height: 140px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #333;
+}
+
+.podium-second {
+    order: 1;
+    height: 120px;
+    background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    color: #333;
+}
+
+.podium-third {
+    order: 3;
+    height: 100px;
+    background: linear-gradient(135deg, #CD7F32, #B8860B);
+    color: #333;
+}
+
+.podium-rank {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.rank-icon {
+    font-size: 1.25rem;
+}
+
+.points-display {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.badge-display {
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.badge-display.leader { background: #006400; color: white; }
+.badge-display.champion { background: #228B22; color: white; }
+.badge-display.warrior { background: #32CD32; color: white; }
+.badge-display.beginner { background: #90EE90; color: #333; }
+
+.rank-number-large {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.rank-status.top {
+    background: #FFD700;
+    color: #333;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.rank-status.good {
+    background: #32CD32;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.motivation-quotes {
+    margin-bottom: 1.5rem;
+}
+
+.quote {
+    background: var(--accent-color);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+</style>
+{% endblock %}

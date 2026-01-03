@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="habits-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>📋 Green Habits</h1>
+            <p>Complete your daily habits to earn points and badges</p>
+        </div>
+
+        <div class="habits-filter">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterHabits('all')">All Habits</button>
+                <button class="filter-tab" onclick="filterHabits('Energy Conservation')">Energy</button>
+                <button class="filter-tab" onclick="filterHabits('Waste Reduction')">Waste</button>
+                <button class="filter-tab" onclick="filterHabits('Sustainable Transportation')">Transport</button>
+                <button class="filter-tab" onclick="filterHabits('Water Conservation')">Water</button>
+                <button class="filter-tab" onclick="filterHabits('Green Living')">Living</button>
+            </div>
+        </div>
+
+        <div class="habits-grid">
+            {% for habit in habits %}
+            <div class="habit-card" data-category="{{ habit.category }}">
+                <div class="habit-content">
+                    <h3 class="habit-name">{{ habit.name }}</h3>
+                    <p class="habit-description">{{ habit.description }}</p>
+                    <div class="habit-meta">
+                        <span class="habit-category">{{ habit.category }}</span>
+                        <span class="habit-points">{{ habit.points }} pts</span>
+                    </div>
+                </div>
+                <div class="habit-action">
+                    {% if habit.id in completed_today %}
+                        <button class="btn btn--success btn--disabled" disabled>
+                            ✅ Completed Today
+                        </button>
+                    {% else %}
+                        <button class="btn btn--primary complete-habit-btn" data-habit-id="{{ habit.id }}" data-habit-name="{{ habit.name }}" data-points="{{ habit.points }}">
+                            Complete Habit
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="add-habit-section">
+            <button class="btn btn--outline" id="addCustomHabitBtn">+ Add Your Own Habit</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Custom Habit Modal -->
+<div id="addCustomHabitModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Add Your Custom Habit</h2>
+        <form id="addCustomHabitForm">
+            <div class="form-group">
+                <label for="customHabitName">Habit Name</label>
+                <input type="text" id="customHabitName" required placeholder="e.g., Use bamboo toothbrush">
+            </div>
+            <div class="form-group">
+                <label for="customHabitDescription">Description</label>
+                <textarea id="customHabitDescription" required rows="3" placeholder="Describe your green habit..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="customHabitPoints">Points (1-25)</label>
+                <input type="number" id="customHabitPoints" min="1" max="25" required value="10">
+                <small>Custom habits are limited to 25 points maximum</small>
+            </div>
+            <div class="form-group">
+                <label for="customHabitCategory">Category</label>
+                <select id="customHabitCategory" required>
+                    <option value="Energy Conservation">Energy Conservation</option>
+                    <option value="Waste Reduction">Waste Reduction</option>
+                    <option value="Sustainable Transportation">Sustainable Transportation</option>
+                    <option value="Water Conservation">Water Conservation</option>
+                    <option value="Green Living">Green Living</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn--primary">Add Custom Habit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Handle habit completion
+document.querySelectorAll('.complete-habit-btn').forEach(btn => {
+    btn.addEventListener('click', async function() {
+        const habitId = this.dataset.habitId;
+        const habitName = this.dataset.habitName;
+        const points = this.dataset.points;
+
+        // Disable button immediately
+        this.disabled = true;
+        this.textContent = 'Processing...';
+
+        try {
+            const response = await fetch('/complete_habit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({habit_id: parseInt(habitId)})
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                this.textContent = '✅ Completed Today';
+                this.classList.remove('btn--primary');
+                this.classList.add('btn--success', 'btn--disabled');
+
+                // Show success message
+                showNotification(`Great! You earned ${result.points} points for "${habitName}"!`, 'success');
+
+                if (result.new_badges > 0) {
+                    showNotification(`🎉 You earned ${result.new_badges} new badge(s)!`, 'success');
+                }
+
+                // Update points in navigation if exists
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+
+            } else {
+                this.disabled = false;
+                this.textContent = 'Complete Habit';
+                showNotification(result.message || 'Error completing habit', 'error');
+            }
+        } catch (error) {
+            this.disabled = false;
+            this.textContent = 'Complete Habit';
+            showNotification('Network error. Please try again.', 'error');
+        }
+    });
+});
+
+// Filter habits by category
+function filterHabits(category) {
+    const habits = document.querySelectorAll('.habit-card');
+    const tabs = document.querySelectorAll('.filter-tab');
+
+    // Update active tab
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Filter habits
+    habits.forEach(habit => {
+        const habitCategory = habit.dataset.category;
+        if (category === 'all' || habitCategory === category) {
+            habit.style.display = 'block';
+        } else {
+            habit.style.display = 'none';
+        }
+    });
+}
+
+// Custom habit modal handling
+const modal = document.getElementById('addCustomHabitModal');
+const btn = document.getElementById('addCustomHabitBtn');
+const span = document.getElementsByClassName('close')[0];
+
+btn.onclick = function() {
+    modal.style.display = 'block';
+}
+
+span.onclick = function() {
+    modal.style.display = 'none';
+}
+
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Handle custom habit form
+document.getElementById('addCustomHabitForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = {
+        name: document.getElementById('customHabitName').value,
+        description: document.getElementById('customHabitDescription').value,
+        points: parseInt(document.getElementById('customHabitPoints').value),
+        category: document.getElementById('customHabitCategory').value
+    };
+
+    try {
+        const response = await fetch('/add_custom_habit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            modal.style.display = 'none';
+            showNotification('Custom habit added successfully!', 'success');
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        } else {
+            showNotification('Error adding custom habit', 'error');
+        }
+    } catch (error) {
+        showNotification('Network error. Please try again.', 'error');
+    }
+});
+
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `alert alert--${type}`;
+    notification.textContent = message;
+    notification.style.position = 'fixed';
+    notification.style.top = '20px';
+    notification.style.right = '20px';
+    notification.style.zIndex = '9999';
+    notification.style.maxWidth = '400px';
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 4000);
+}
+</script>
+{% endblock %}

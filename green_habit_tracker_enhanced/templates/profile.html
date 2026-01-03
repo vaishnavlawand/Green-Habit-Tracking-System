@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>👤 My Profile</h1>
+            <p>Manage your account and view your achievements</p>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-info">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <span class="avatar-icon">👤</span>
+                    </div>
+                    <div class="profile-details">
+                        <h2>{{ user.username if user else 'Unknown User' }}</h2>
+                        <p>{{ user.email if user else 'No email available' }}</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <strong>{{ user.points if user else 0 }}</strong>
+                                <span>Total Points</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>{{ total_habits if total_habits else 0 }}</strong>
+                                <span>Habits Completed</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>{{ user.current_streak if user else 0 }}</strong>
+                                <span>Current Streak</span>
+                            </div>
+                        </div>
+                        <div class="member-since">
+                            <small>Member since: {{ user.registration_date[:10] if user and user.registration_date else 'Unknown' }}</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h3>🏆 Your Achievements</h3>
+                    {% if badges %}
+                        <div class="badges-grid-profile">
+                            {% for badge in badges %}
+                            <div class="badge-item-profile">
+                                <span class="badge-icon-large">{{ badge.icon }}</span>
+                                <div class="badge-info">
+                                    <strong>{{ badge.name }}</strong>
+                                    <small>{{ badge.description }}</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="no-badges">
+                            <p>🎯 Complete more habits to earn badges!</p>
+                            <a href="{{ url_for('habits') }}" class="btn btn--outline">Start Tracking Habits</a>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="progress-section">
+                    <h3>📈 Your Progress</h3>
+                    <div class="progress-overview">
+                        <div class="progress-item">
+                            <span class="progress-label">Next Badge Progress</span>
+                            <div class="progress-bar">
+                                {% set current_points = user.points if user else 0 %}
+                                {% set next_threshold = 100 %}
+                                {% if current_points >= 1000 %}
+                                    {% set next_threshold = current_points %}
+                                    {% set progress = 100 %}
+                                {% elif current_points >= 500 %}
+                                    {% set next_threshold = 1000 %}
+                                    {% set progress = ((current_points - 500) / (1000 - 500)) * 100 %}
+                                {% elif current_points >= 100 %}
+                                    {% set next_threshold = 500 %}
+                                    {% set progress = ((current_points - 100) / (500 - 100)) * 100 %}
+                                {% else %}
+                                    {% set next_threshold = 100 %}
+                                    {% set progress = (current_points / 100) * 100 %}
+                                {% endif %}
+                                <div class="progress-fill" style="width: {{ progress }}%"></div>
+                            </div>
+                            <span class="progress-text">{{ current_points }} / {{ next_threshold }} points</span>
+                        </div>
+
+                        <div class="progress-tips">
+                            <h4>💡 Tips to Improve:</h4>
+                            <ul>
+                                <li>Complete habits daily to build streaks</li>
+                                <li>Try habits from different categories</li>
+                                <li>Add your own custom habits</li>
+                                <li>Check the leaderboard for motivation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Animate progress bar on load
+document.addEventListener('DOMContentLoaded', function() {
+    const progressFills = document.querySelectorAll('.progress-fill');
+    progressFills.forEach(fill => {
+        const width = fill.style.width;
+        fill.style.width = '0%';
+        setTimeout(() => {
+            fill.style.width = width;
+            fill.style.transition = 'width 1.5s ease-in-out';
+        }, 500);
+    });
+});
+</script>
+{% endblock %}

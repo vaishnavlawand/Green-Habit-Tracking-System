@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-page">
+    <div class="container">
+        <div class="page-header">
+            <h1>🏆 Badge Management</h1>
+            <p>Create and manage achievement badges</p>
+        </div>
+
+        <div class="admin-actions-bar">
+            <button class="btn btn--primary" onclick="openAddBadgeModal()">+ Add New Badge</button>
+        </div>
+
+        <div class="badges-overview">
+            <div class="badges-stats">
+                <div class="stat-item">
+                    <strong>{{ badges|length }}</strong>
+                    <span>Total Badges</span>
+                </div>
+                <div class="stat-item">
+                    <strong>{{ badges|selectattr("is_active")|list|length }}</strong>
+                    <span>Active Badges</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="badges-grid">
+            {% for badge in badges %}
+            <div class="badge-management-card {% if not badge.is_active %}badge--inactive{% endif %}">
+                <div class="badge-header">
+                    <span class="badge-icon-large">{{ badge.icon }}</span>
+                    <div class="badge-info">
+                        <h3>{{ badge.name }}</h3>
+                        <p>{{ badge.description }}</p>
+                    </div>
+                </div>
+
+                <div class="badge-details">
+                    <div class="badge-stat">
+                        <strong>{{ badge.threshold }}</strong>
+                        <span>Points Required</span>
+                    </div>
+                    <div class="badge-stat">
+                        <strong>{{ badge.earned_count }}</strong>
+                        <span>Users Earned</span>
+                    </div>
+                    
+                </div>
+
+                <div class="badge-status">
+                    {% if badge.is_active %}
+                        <span class="status-active">Active</span>
+                    {% else %}
+                        <span class="status-inactive">Inactive</span>
+                    {% endif %}
+                </div>
+
+                <div class="badge-actions">
+                    <button class="btn btn--sm btn--outline" onclick="editBadge({{ badge.id }}, '{{ badge.name }}', '{{ badge.description }}', {{ badge.threshold }}, '{{ badge.icon }}', '{{ badge.color }}')">
+                        Edit
+                    </button>
+                    <form method="POST" action="{{ url_for('admin_delete_badge', badge_id=badge.id) }}" style="display: inline;" onsubmit="return confirm('Deactivate this badge?')">
+                        <button type="submit" class="btn btn--sm btn--warning">Deactivate</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Add Badge Modal -->
+<div id="addBadgeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAddBadgeModal()">&times;</span>
+        <h2>Add New Badge</h2>
+        <form method="POST" action="{{ url_for('admin_add_badge') }}" class="modal-form">
+            <div class="form-group">
+                <label for="badgeName">Badge Name</label>
+                <input type="text" id="badgeName" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="badgeDescription">Description</label>
+                <textarea id="badgeDescription" name="description" required rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="badgeThreshold">Points Threshold</label>
+                <input type="number" id="badgeThreshold" name="threshold" min="0" required>
+            </div>
+            <div class="form-group">
+                <label for="badgeIcon">Icon (Emoji)</label>
+                <input type="text" id="badgeIcon" name="icon" required placeholder="🏅">
+                <small>Common icons: 🌱 ⚔️ 🏆 👑 🏅 ⭐ 🔥 💎</small>
+            </div>
+            <div class="form-group">
+                <label for="badgeColor">Color</label>
+                <input type="color" id="badgeColor" name="color" value="#32CD32">
+            </div>
+            <button type="submit" class="btn btn--primary">Create Badge</button>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Badge Modal -->
+<div id="editBadgeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditBadgeModal()">&times;</span>
+        <h2>Edit Badge</h2>
+        <form method="POST" id="editBadgeForm" class="modal-form">
+            <div class="form-group">
+                <label for="editBadgeName">Badge Name</label>
+                <input type="text" id="editBadgeName" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="editBadgeDescription">Description</label>
+                <textarea id="editBadgeDescription" name="description" required rows="2"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="editBadgeThreshold">Points Threshold</label>
+                <input type="number" id="editBadgeThreshold" name="threshold" min="0" required>
+            </div>
+            <div class="form-group">
+                <label for="editBadgeIcon">Icon (Emoji)</label>
+                <input type="text" id="editBadgeIcon" name="icon" required>
+            </div>
+            <div class="form-group">
+                <label for="editBadgeColor">Color</label>
+                <input type="color" id="editBadgeColor" name="color">
+            </div>
+            <button type="submit" class="btn btn--primary">Update Badge</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openAddBadgeModal() {
+    document.getElementById('addBadgeModal').style.display = 'block';
+}
+
+function closeAddBadgeModal() {
+    document.getElementById('addBadgeModal').style.display = 'none';
+}
+
+function closeEditBadgeModal() {
+    document.getElementById('editBadgeModal').style.display = 'none';
+}
+
+function editBadge(id, name, description, threshold, icon, color) {
+    document.getElementById('editBadgeName').value = name;
+    document.getElementById('editBadgeDescription').value = description;
+    document.getElementById('editBadgeThreshold').value = threshold;
+    document.getElementById('editBadgeIcon').value = icon;
+    document.getElementById('editBadgeColor').value = color;
+    document.getElementById('editBadgeForm').action = '/admin/edit_badge/' + id;
+    document.getElementById('editBadgeModal').style.display = 'block';
+}
+
+// Close modals when clicking outside
+window.onclick = function(event) {
+    const addModal = document.getElementById('addBadgeModal');
+    const editModal = document.getElementById('editBadgeModal');
+    if (event.target == addModal) {
+        addModal.style.display = 'none';
+    }
+    if (event.target == editModal) {
+        editModal.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

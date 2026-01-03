@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="landing-page">
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to EcoTracker</h1>
+            <p class="hero-subtitle">Track your green habits and make a positive impact on the environment</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('login') }}" class="btn btn--primary">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn--outline">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-section">
+        <div class="container">
+            <h2>Why Choose EcoTracker?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Track Green Habits</h3>
+                    <p>Monitor your daily eco-friendly activities and see your progress</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Earn Badges</h3>
+                    <p>Get rewarded for your commitment to environmental sustainability</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Progress Analytics</h3>
+                    <p>View detailed charts and statistics about your habit completion</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Community Leaderboard</h3>
+                    <p>Compete with others and see how you rank among eco-warriors</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
